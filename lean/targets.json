@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "799043026f72656fc0024cef876bea309b712499a557d922d2ffaa399b8000e7",
-      "source": {
-        "revision": "b9bde6515dec24a323fb16510290be78cf205ffc",
-        "path": "README.md",
-        "sha256": "fb5edf21d153d98c7e490184a6b6857322d9ba90ab2bba6022bc7286cc884eaa",
-        "authors": [
-          "Huiling Wu",
-          "Senyue Lou"
-        ],
-        "locator": "Section 9, Open Problems and Future Research, Problem 6, second question, p. 13. Section 2.2, Definition 1, p. 2, gives the PINN definition.",
-        "prior_credit": "Wu and Lou posed the palindrome question and provided digit multisets that yield odd-length examples. Trureturing formalized the full length classification, including the exclusion of every even length."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k \\ge 0$, there exists a palindromic decimal PINN with exactly $k$ digits if and only if $k$ is odd.",
@@ -36,7 +23,44 @@
           "title": "回文置换不变尼文数的位数",
           "value": "形式化命题刻画哪些十进制位数存在回文 PINN，并明确排列后前导零的取值规则。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At length zero an original expansion would be empty, which is excluded. At length one the digit one is a witness. At length three the digits of 171 give a palindrome of digit sum nine. Every larger odd length has a palindrome with three ones and two equally long zero runs.",
+        "correspondence": {
+          "conclusion": "For each natural length, the existence of a decimal PINN whose original digit sequence is a palindrome is equivalent to oddness of that length.",
+          "correspondence": "For any fixed list, the witness and three properties in IsWuLouDecimalPINN are exactly the fields of upstream DecimalPINN after fixing its digits. Pack those fields into the structure and unpack them in the reverse direction. This preserves the same list, length and palindrome proof, so the first conjunct of palindromic_pinn_lengths supplies both directions for every k.",
+          "definitions": "Definition 1 on page 2 specifies positive decimal integers, every digit permutation, and removal of any leading zeros. Lean represents the original expansion by a units-first list. A list permutation preserves its digit sum and Nat.ofDigits evaluates the permuted list in base ten. Reversal preserves whether a sequence is a palindrome.",
+          "hypotheses": "The original list is nonempty, its most significant digit is positive, and every natural-number digit is below ten. The digit sum must divide the value of every permutation. No additional hypothesis is needed on the length.",
+          "reviewer": "site-review-IJDNaCaCNrH9ewRBFQOxLKBrrzCQ4sHf-5j1Y5FYyn0",
+          "scope": "Section 8.5 discusses subclasses beyond repdigits. The registered classification covers all decimal palindromic PINNs, including repdigits. The upstream second conjunct separately classifies palindromes with at least two distinct digits. The first sentence of item 6 asks about non-repdigit prime PINNs.",
+          "source_statement": "In the journal version of Permutation-Invariant Niven Numbers, page 13, Section 9, Open Problems and Future Research, item 6 ends with “What about palindromic PINNs?” The frozen registration makes that question precise by asking which decimal lengths admit a palindrome. The odd-length criterion is the subsequent classification."
+        },
+        "dependencies": "Wu and Lou, Symmetry 18(1), article 186, DOI 10.3390/sym18010186, pages 2 and 13. Section 6.3 gives example multisets and Theorem 1 supplies longer ones. The fixed Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d contains WuLouPermutationInvariantNivenDigitSum.lean, lines 14–20, and WuLouPalindromicPINNLengths.lean, lines 153–171.",
+        "domains": "Lengths are natural numbers including zero. Original values are positive integers and their digits run from zero to nine. Permuted lists retain all digits with their multiplicities and evaluate to positive integers even when their most significant entries are zero.",
+        "evidence": {
+          "audit_sha256": "e134a3c8e4dc69c112c4abe34284ac7e379fc7796e2111753f4fc8f3e296c3e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ec4bd09602b62f3fff3d21a01af974976c01003ee4397d29c861bb386c01d417"
+        },
+        "nonvacuity": "The witnesses one, 171, and 100010001 have lengths one, three, and nine. They have digit sums one, nine, and three respectively, each of which divides every corresponding permutation value.",
+        "preparer": "site-publication-b9bde6515dec24a323fb16510290be78cf205ffc",
+        "reviewer": "site-review-IJDNaCaCNrH9ewRBFQOxLKBrrzCQ4sHf-5j1Y5FYyn0",
+        "source_sha256": "fb5edf21d153d98c7e490184a6b6857322d9ba90ab2bba6022bc7286cc884eaa",
+        "target_digest": "799043026f72656fc0024cef876bea309b712499a557d922d2ffaa399b8000e7"
+      },
+      "source": {
+        "authors": [
+          "Huiling Wu",
+          "Senyue Lou"
+        ],
+        "locator": "Section 9, Open Problems and Future Research, Problem 6, second question, p. 13. Section 2.2, Definition 1, p. 2, gives the PINN definition.",
+        "path": "README.md",
+        "prior_credit": "Wu and Lou posed the palindrome question and provided digit multisets that yield odd-length examples. Trureturing formalized the full length classification, including the exclusion of every even length.",
+        "revision": "b9bde6515dec24a323fb16510290be78cf205ffc",
+        "sha256": "fb5edf21d153d98c7e490184a6b6857322d9ba90ab2bba6022bc7286cc884eaa"
+      },
+      "state": "ready",
+      "target_digest": "799043026f72656fc0024cef876bea309b712499a557d922d2ffaa399b8000e7"
     }
   }
 }
