@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty list and a list with a zero most significant digit are excluded. Interior zeros and a zero units digit are allowed by the representation.",
+      "clause": "positive-decimal-representation",
+      "conclusion": "These properties give the ordinary base-ten expansion of a positive integer and its canonical length.",
+      "definitions": "Natural-number digits below ten are decimal digits. In units-first order the last entry is the most significant digit.",
+      "dependencies": "Journal page 2, Section 2.2, Definition 1, and upstream DecimalPINN fields digits, nonempty, leading_ne_zero and digit_lt_ten.",
+      "hypotheses": "The list is nonempty and the most significant digit is nonzero.",
+      "nonvacuity": "The list containing only one satisfies the representation conditions.",
+      "quantifiers": "For every candidate list the bound applies to every entry, and a witness of nonemptiness permits access to the last entry.",
+      "scope_and_credit": "The positive decimal domain comes from Wu and Lou. Both frozen languages express the same nonzero-leading-digit requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A permutation can move a zero to the most significant position. Its value and digit sum agree with the shortened expansion. An all-zero permutation cannot come from an admissible original list.",
+      "clause": "all-permutation-divisibility",
+      "conclusion": "The original digit sum divides the evaluated integer for every permutation, exactly the Niven property with leading zeros removed as in Definition 1.",
+      "definitions": "List.Perm preserves the digit sum. Nat.ofDigits uses base ten in units-first order, so zeros at the most significant end contribute zero.",
+      "dependencies": "Journal page 2, Section 2.2, Definition 1, and DecimalPINN.permutation_divisibility at the pinned revision.",
+      "hypotheses": "The original list is a valid decimal expansion. The permuted list need only have the same digit multiset.",
+      "nonvacuity": "The identity permutation always qualifies. For the palindrome 10101 the digit sum is three and all rearrangements, including those with leading zeros, are divisible by three.",
+      "quantifiers": "The implication applies to every list that is a permutation of the original list, with repeated digits retained.",
+      "scope_and_credit": "The permutation rule is Wu and Lou's. Both frozen assumptions apply it to every permutation and give the same leading-zero convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is a palindrome. An original palindrome with a nonzero most significant digit also has a nonzero units digit.",
+      "clause": "palindrome",
+      "conclusion": "The quantified witness represents a palindromic decimal PINN.",
+      "definitions": "List.Palindrome gives the same sequence read forward and backward. Passing from ordinary order to units-first order reverses the list and preserves this property.",
+      "dependencies": "Journal page 13, Section 9, item 6, second sentence, and Mathlib List.Palindrome.",
+      "hypotheses": "The same original list must satisfy IsWuLouDecimalPINN and have the specified length.",
+      "nonvacuity": "The lists for one and 171 satisfy the palindrome predicate.",
+      "quantifiers": "The palindrome predicate is imposed on the original witness list.",
+      "scope_and_credit": "Wu and Lou ask about the palindrome subclass. The frozen English and Chinese definitions agree on which sequence must be palindromic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is quantified and has no witness. One lies in the same domain and has a singleton witness.",
+      "clause": "exact-natural-length",
+      "conclusion": "The left-hand side asks for a decimal palindromic PINN of precisely the given length.",
+      "definitions": "The canonical list length is the decimal digit count. The equality fixes the count exactly.",
+      "dependencies": "The frozen English and Chinese statements and the natural k binder in the first conjunct of the pinned palindromic_pinn_lengths theorem.",
+      "hypotheses": "There is no lower bound other than the natural-number domain and no upper bound on k.",
+      "nonvacuity": "One yields the length-one case and 100010001 yields the length-nine case.",
+      "quantifiers": "The outer quantifier ranges over every natural k. A separate witness may be chosen for each length where existence holds.",
+      "scope_and_credit": "The length parameter specifies how the registration answers Wu and Lou's palindrome question. The upstream length classification ranges over the same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even lengths including zero are excluded. The odd-length construction handles one by a singleton, three by 171, and all odd lengths at least five by three ones separated by equal zero runs.",
+      "clause": "odd-length-equivalence",
+      "conclusion": "An existing witness forces odd length. Conversely, odd length supplies a witness. This equivalence is the first conjunct of the pinned theorem after packing or unpacking the digit data.",
+      "definitions": "Odd k is natural-number oddness. Upstream DecimalPINN packages exactly the frozen list conditions with the same length and palindrome predicates.",
+      "dependencies": "Pinned WuLouPalindromicPINNLengths.lean lines 16–74 for the even obstruction, lines 76–149 for the witness family, and lines 153–171 for the complete first conjunct.",
+      "hypotheses": "The parity classification uses positive decimal PINNs. It needs no primality, mixed-digit, or zero-free condition.",
+      "nonvacuity": "For k equal to three, 171 has digit sum nine and its permutations all remain divisible by nine. For k equal to two, the even-length exclusion applies.",
+      "quantifiers": "The equivalence, in both directions, holds at every natural k.",
+      "scope_and_credit": "Wu and Lou posed the palindrome question and supplied digit multisets for examples. Trureturing supplies the parity criterion and both directions. The frozen metadata credits that solution as prior-solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec4bd09602b62f3fff3d21a01af974976c01003ee4397d29c861bb386c01d417",
+  "repository": "lean4human/L4H-20261218-145917-206F-WuLouPalindromicPermutationInvariantNivenLengths",
+  "reviewer_operation": "site-review-IJDNaCaCNrH9ewRBFQOxLKBrrzCQ4sHf-5j1Y5FYyn0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The literal second question of item 6 asks about palindromic PINNs. The registered length-wise formulation answers it by determining exactly which decimal lengths admit one. Definition 1 is preserved, including all permutations and the handling of leading zeros. The cited journal examples and construction support odd-length existence. The later pinned theorem establishes the full classification. Its first conjunct applies at arbitrary natural k and supplies existence at odd k and exclusion at even k under the same DecimalPINN fields. The prime question and the separate upstream mixed-digit conjunct are outside the registered classification.",
+  "source_digest": "fb5edf21d153d98c7e490184a6b6857322d9ba90ab2bba6022bc7286cc884eaa",
+  "target_id": "proposition"
+}
